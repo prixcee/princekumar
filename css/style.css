@@ -1,0 +1,1131 @@
+/* =========================================
+   ACCESSIBLE PORTFOLIO
+   Main Stylesheet
+========================================= */
+
+
+/* =========================================
+   CSS VARIABLES
+========================================= */
+
+:root {
+
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+
+    --text: #172033;
+    --text-light: #4b5563;
+
+    --background: #ffffff;
+    --background-alt: #f5f7fb;
+
+    --border: #d9dee8;
+
+    --white: #ffffff;
+
+    --max-width: 1100px;
+
+    --radius: 12px;
+
+    --shadow:
+        0 10px 30px rgba(0, 0, 0, 0.08);
+
+}
+
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: var(--text);
+
+    background: var(--background);
+
+    line-height: 1.7;
+
+    font-size: 16px;
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.skip-link {
+
+    position: absolute;
+
+    top: -100px;
+
+    left: 20px;
+
+    background: var(--text);
+
+    color: var(--white);
+
+    padding: 12px 18px;
+
+    z-index: 9999;
+
+    text-decoration: none;
+
+    border-radius: 6px;
+
+}
+
+
+.skip-link:focus {
+
+    top: 15px;
+
+}
+
+
+:focus-visible {
+
+    outline:
+        3px solid #f59e0b;
+
+    outline-offset: 4px;
+
+}
+
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+h1,
+h2,
+h3 {
+
+    line-height: 1.2;
+
+}
+
+
+h1 {
+
+    font-size:
+        clamp(2.5rem, 6vw, 4.5rem);
+
+}
+
+
+h2 {
+
+    font-size:
+        clamp(2rem, 4vw, 3rem);
+
+    margin-bottom: 20px;
+
+}
+
+
+h3 {
+
+    font-size: 1.35rem;
+
+    margin-bottom: 12px;
+
+}
+
+
+p {
+
+    margin-bottom: 16px;
+
+}
+
+
+a {
+
+    color: var(--primary);
+
+}
+
+
+a:hover {
+
+    color: var(--primary-dark);
+
+}
+
+
+/* =========================================
+   LAYOUT
+========================================= */
+
+.container {
+
+    width: min(
+        calc(100% - 40px),
+        var(--max-width)
+    );
+
+    margin-inline: auto;
+
+}
+
+
+.content-width {
+
+    max-width: 800px;
+
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.site-header {
+
+    background: var(--white);
+
+    border-bottom:
+        1px solid var(--border);
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+}
+
+
+.header-container {
+
+    min-height: 75px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+}
+
+
+.logo {
+
+    font-size: 1.4rem;
+
+    font-weight: 800;
+
+    text-decoration: none;
+
+    color: var(--text);
+
+}
+
+
+.nav-list {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+    list-style: none;
+
+}
+
+
+.nav-list a {
+
+    text-decoration: none;
+
+    color: var(--text);
+
+    font-weight: 600;
+
+    padding: 8px 4px;
+
+}
+
+
+.nav-list a:hover,
+.nav-list a[aria-current="page"] {
+
+    color: var(--primary);
+
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+
+    background:
+        linear-gradient(
+            135deg,
+            #eff6ff,
+            #ffffff
+        );
+
+    padding:
+        100px 0;
+
+}
+
+
+.hero-content {
+
+    min-height: 500px;
+
+    display: flex;
+
+    align-items: center;
+
+}
+
+
+.eyebrow,
+.section-label {
+
+    color: var(--primary);
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1.5px;
+
+    font-size: 0.85rem;
+
+}
+
+
+.hero h1 {
+
+    margin-bottom: 25px;
+
+}
+
+
+.hero-text {
+
+    max-width: 700px;
+
+    font-size: 1.2rem;
+
+    color: var(--text-light);
+
+}
+
+
+.hero-buttons {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 30px;
+
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.button {
+
+    display: inline-block;
+
+    padding: 13px 22px;
+
+    border-radius: 8px;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    border: 2px solid transparent;
+
+    cursor: pointer;
+
+    font-size: 1rem;
+
+}
+
+
+.primary-button {
+
+    background: var(--primary);
+
+    color: var(--white);
+
+}
+
+
+.primary-button:hover {
+
+    background: var(--primary-dark);
+
+    color: var(--white);
+
+}
+
+
+.secondary-button {
+
+    background: transparent;
+
+    border-color: var(--primary);
+
+    color: var(--primary);
+
+}
+
+
+.secondary-button:hover {
+
+    background: var(--primary);
+
+    color: var(--white);
+
+}
+
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.section {
+
+    padding: 90px 0;
+
+}
+
+
+.section-alt {
+
+    background:
+        var(--background-alt);
+
+}
+
+
+.section-intro {
+
+    max-width: 750px;
+
+    font-size: 1.1rem;
+
+    color: var(--text-light);
+
+}
+
+
+/* =========================================
+   CARDS
+========================================= */
+
+.card-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+
+    margin-top: 35px;
+
+}
+
+
+.card {
+
+    background: var(--white);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    padding: 30px;
+
+    box-shadow:
+        var(--shadow);
+
+}
+
+
+.card h3 {
+
+    margin-top: 15px;
+
+}
+
+
+.card p {
+
+    color: var(--text-light);
+
+}
+
+
+.icon {
+
+    width: 55px;
+
+    height: 55px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 10px;
+
+    background: #eff6ff;
+
+    color: var(--primary);
+
+    font-weight: 800;
+
+}
+
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.page-header {
+
+    background:
+        var(--background-alt);
+
+    padding: 80px 0;
+
+}
+
+
+.page-header h1 {
+
+    margin: 10px 0 20px;
+
+    font-size:
+        clamp(2.5rem, 6vw, 4rem);
+
+}
+
+
+.page-header p:last-child {
+
+    max-width: 700px;
+
+    color: var(--text-light);
+
+    font-size: 1.1rem;
+
+}
+
+
+/* =========================================
+   EDUCATION
+========================================= */
+
+.timeline-card {
+
+    max-width: 800px;
+
+    padding: 30px;
+
+    border-left:
+        5px solid var(--primary);
+
+    background:
+        var(--background-alt);
+
+    border-radius:
+        0 var(--radius)
+        var(--radius) 0;
+
+}
+
+
+.muted {
+
+    color: var(--text-light);
+
+}
+
+
+/* =========================================
+   PROJECTS
+========================================= */
+
+.project-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 25px;
+
+    margin-top: 35px;
+
+}
+
+
+.project-card {
+
+    display: grid;
+
+    grid-template-columns: 80px 1fr;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    overflow: hidden;
+
+    background: var(--white);
+
+    box-shadow:
+        var(--shadow);
+
+}
+
+
+.project-number {
+
+    display: grid;
+
+    place-items: center;
+
+    background:
+        var(--primary);
+
+    color:
+        var(--white);
+
+    font-size: 1.5rem;
+
+    font-weight: 800;
+
+}
+
+
+.project-content {
+
+    padding: 30px;
+
+}
+
+
+.project-type {
+
+    color: var(--primary);
+
+    font-weight: 700;
+
+    font-size: 0.85rem;
+
+    text-transform: uppercase;
+
+}
+
+
+.project-content p {
+
+    color: var(--text-light);
+
+}
+
+
+.tag-list {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    list-style: none;
+
+    margin-top: 20px;
+
+}
+
+
+.tag-list li {
+
+    background:
+        #eff6ff;
+
+    color:
+        #1e40af;
+
+    padding:
+        5px 10px;
+
+    border-radius: 20px;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================
+   CONTACT
+========================================= */
+
+.contact-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        0.8fr 1.2fr;
+
+    gap: 60px;
+
+    align-items: start;
+
+}
+
+
+.contact-info address {
+
+    font-style: normal;
+
+    margin-top: 30px;
+
+}
+
+
+.form-container {
+
+    background:
+        var(--background-alt);
+
+    padding: 35px;
+
+    border-radius:
+        var(--radius);
+
+}
+
+
+.form-group {
+
+    margin-bottom: 22px;
+
+}
+
+
+.form-group label {
+
+    display: block;
+
+    font-weight: 700;
+
+    margin-bottom: 7px;
+
+}
+
+
+.form-group small {
+
+    display: block;
+
+    color: var(--text-light);
+
+    margin-top: 5px;
+
+}
+
+
+input,
+textarea {
+
+    width: 100%;
+
+    padding: 13px 15px;
+
+    font:
+        inherit;
+
+    border:
+        2px solid var(--border);
+
+    border-radius: 7px;
+
+    background:
+        var(--white);
+
+    color:
+        var(--text);
+
+}
+
+
+input:focus,
+textarea:focus {
+
+    border-color:
+        var(--primary);
+
+    outline:
+        3px solid
+        rgba(37, 99, 235, 0.15);
+
+}
+
+
+textarea {
+
+    resize: vertical;
+
+    min-height: 150px;
+
+}
+
+
+.checkbox-group {
+
+    display: flex;
+
+    gap: 10px;
+
+    align-items: flex-start;
+
+}
+
+
+.checkbox-group input {
+
+    width: auto;
+
+    margin-top: 6px;
+
+}
+
+
+.checkbox-group label {
+
+    margin: 0;
+
+    font-weight: 400;
+
+}
+
+
+.form-status {
+
+    margin-top: 20px;
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================
+   CTA
+========================================= */
+
+.cta {
+
+    text-align: center;
+
+    max-width: 750px;
+
+}
+
+
+.cta p {
+
+    color:
+        var(--text-light);
+
+    font-size: 1.1rem;
+
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+
+    background:
+        #111827;
+
+    color:
+        var(--white);
+
+    padding:
+        35px 0;
+
+}
+
+
+.footer-content {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+}
+
+
+.site-footer p {
+
+    margin: 0;
+
+}
+
+
+.footer-links {
+
+    display: flex;
+
+    gap: 20px;
+
+    list-style: none;
+
+}
+
+
+.footer-links a {
+
+    color:
+        var(--white);
+
+    text-decoration: none;
+
+}
+
+
+.footer-links a:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 800px) {
+
+    .header-container {
+
+        flex-direction: column;
+
+        padding: 20px 0;
+
+    }
+
+
+    .nav-list {
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+    }
+
+
+    .hero {
+
+        padding: 70px 0;
+
+    }
+
+
+    .hero-content {
+
+        min-height: auto;
+
+    }
+
+
+    .card-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .project-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .contact-layout {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .footer-content {
+
+        flex-direction: column;
+
+        text-align: center;
+
+    }
+
+
+    .footer-links {
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .container {
+
+        width:
+            min(
+                calc(100% - 30px),
+                var(--max-width)
+            );
+
+    }
+
+
+    .nav-list {
+
+        gap: 12px;
+
+    }
+
+
+    .nav-list a {
+
+        font-size:
+            0.9rem;
+
+    }
+
+
+    .hero-buttons {
+
+        flex-direction:
+            column;
+
+        align-items:
+            stretch;
+
+    }
+
+
+    .button {
+
+        text-align:
+            center;
+
+    }
+
+
+    .project-card {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .project-number {
+
+        min-height:
+            70px;
+
+    }
+
+
+    .form-container {
+
+        padding:
+            22px;
+
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+   Accessibility feature
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior:
+            auto;
+
+    }
+
+    * {
+
+        animation-duration:
+            0.01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            0.01ms !important;
+
+    }
+
+}
